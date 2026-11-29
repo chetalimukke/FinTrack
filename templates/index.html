@@ -7,16 +7,16 @@
 <section class="summary-grid" aria-label="Financial summary">
     <div class="card summary-card">
         <span class="summary-label">Total Income</span>
-        <p class="summary-value income-text">${{ "%.2f"|format(total_income) }}</p>
+        <p class="summary-value income-text">₹{{ "%.2f"|format(total_income) }}</p>
     </div>
     <div class="card summary-card">
         <span class="summary-label">Total Expenses</span>
-        <p class="summary-value expense-text">${{ "%.2f"|format(total_expense) }}</p>
+        <p class="summary-value expense-text">₹{{ "%.2f"|format(total_expense) }}</p>
     </div>
     <div class="card summary-card">
         <span class="summary-label">Net Balance</span>
         <p class="summary-value {% if balance >= 0 %}income-text{% else %}expense-text{% endif %}">
-            ${{ "%.2f"|format(balance) }}
+            ₹{{ "%.2f"|format(balance) }}
         </p>
     </div>
 </section>
@@ -119,7 +119,7 @@
                                 <span class="badge badge-{{ tx.type }}">{{ tx.type|capitalize }}</span>
                             </td>
                             <td class="text-right {% if tx.type == 'income' %}income-text{% else %}expense-text{% endif %}">
-                                {% if tx.type == 'income' %}+{% else %}-{% endif %}${{ "%.2f"|format(tx.amount) }}
+                                {% if tx.type == 'income' %}+{% else %}-{% endif %}₹{{ "%.2f"|format(tx.amount) }}
                             </td>
                             <td class="text-right">
                                 <form method="POST" action="{{ url_for('delete_transaction', tx_id=tx.id) }}" class="inline-form" data-confirm-delete>
